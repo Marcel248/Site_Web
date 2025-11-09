@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil - Mon Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .welcome-section {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.9), rgba(155, 89, 182, 0.9)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .carousel-section {
+            background: white;
+        }
+
+        .about-section {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.9), rgba(46, 204, 113, 0.9)), 
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .skills-section {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.9), rgba(192, 57, 43, 0.9)), 
+                        url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .projects-section {
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.9), rgba(231, 76, 60, 0.9)), 
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .white-text {
+            color: white !important;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Section de bienvenue -->
+        <section class="welcome-section bg-section">
+            <div class="bg-overlay"></div>
+            <div class="bg-content">
+                <div class="modern-card" style="max-width: 800px; margin: 0 auto; background: rgba(255,255,255,0.95); color: #333; text-align: center;">
+                    <h1 class="section-title" style="color: var(--secondary);">Bienvenue sur mon Portfolio</h1>
+                    <p style="font-size: 1.2rem; margin-bottom: 30px; line-height: 1.8;">
+                        Je suis <strong>Marcel Richi AKAKPOVI EBAH</strong>, étudiant passionné en Réseaux et Génie Logiciel. 
+                        Découvrez mon parcours, mes compétences et mes projets à travers ce portfolio interactif.
+                    </p>
+                    <div class="btn-container">
+                        <a href="Cv.html" class="btn-modern">📄 Voir mon CV</a>
+                        <a href="Formulaire.html" class="btn-modern" style="background: var(--success);">📝 Me Contacter</a>
+                        <a href="Page 3.html" class="btn-modern" style="background: var(--warning);">👤 Mon Profil</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carrousel de photos -->
+        <section class="carousel-section section">
+            <h2 class="section-title">Galerie Photos</h2>
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+                    <img src="demon-slayer-zenitsu-art-y0pcjcpqnpahppy4.jpg" alt="Photo de profil" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'">
+                    <img src="Image 14.png" alt="Projet" onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'">
+                    <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Technologie">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Développement">
+                </div>
+                <button class="carousel-btn carousel-prev" onclick="prevSlide()">❮</button>
+                <button class="carousel-btn carousel-next" onclick="nextSlide()">❯</button>
+                <div class="carousel-indicators" id="carouselIndicators"></div>
+            </div>
+        </section>
+
+        <!-- Section À propos -->
+        <section class="about-section bg-section">
+            <div class="bg-overlay"></div>
+            <div class="bg-content">
+                <h2 class="section-title white-text">À Propos de Moi</h2>
+                <div class="grid-container">
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon">🎓</div>
+                        <h3>Formation</h3>
+                        <p>Étudiant en 1ère année Réseaux & Génie Logiciel avec une passion pour le développement web et les nouvelles technologies. Formation solide en programmation et administration système.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon">💻</div>
+                        <h3>Compétences Techniques</h3>
+                        <p>Maîtrise de HTML/CSS, JavaScript, Python, C, Git. Expérience en développement web, bases de données et réseaux informatiques.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Projets & Ambitions</h3>
+                        <p>Développement d'AniFind, création de sites web personnels, et participation à divers projets. Passionné par l'innovation et les technologies émergentes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Compétences -->
+        <section class="skills-section bg-section">
+            <div class="bg-overlay"></div>
+            <div class="bg-content">
+                <h2 class="section-title white-text">Domaines d'Expertise</h2>
+                <div class="grid-container">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Développement Web</h3>
+                        <p>Création de sites web responsives et applications modernes avec HTML5, CSS3, JavaScript et React.js. Expérience en design UI/UX.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔧</div>
+                        <h3>Réseaux & Systèmes</h3>
+                        <p>Connaissance des protocoles réseau, administration système, sécurité informatique et gestion d'infrastructures IT.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💡</div>
+                        <h3>Innovation Technologique</h3>
+                        <p>Passionné par l'innovation, les solutions créatives et l'optimisation des processus grâce aux technologies modernes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Projets -->
+        <section class="projects-section bg-section">
+            <div class="bg-overlay"></div>
+            <div class="bg-content">
+                <h2 class="section-title white-text">Mes Projets Récents</h2>
+                <div class="grid-container">
+                    <div class="feature-card">
+                        <h3>🦸 AniFind</h3>
+                        <p>Application de reconnaissance d'animés utilisant React.js, Flask et OpenCV pour identifier les personnages à partir d'images.</p>
+                        <a href="#" class="btn-modern" style="margin-top: 15px; padding: 8px 20px;">Voir le projet</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💼 Portfolio</h3>
+                        <p>Site portfolio responsive développé avec HTML5, CSS3 et JavaScript, mettant en valeur mes compétences et projets.</p>
+                        <a href="#" class="btn-modern" style="margin-top: 15px; padding: 8px 20px;">Explorer</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📊 Mini-ERP</h3>
+                        <p>Système de gestion local développé en Python avec SQLite pour la gestion de données et rapports automatisés.</p>
+                        <a href="#" class="btn-modern" style="margin-top: 15px; padding: 8px 20px;">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Script pour le carrousel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide img');
+        const slideCount = slides.length;
+        const indicatorsContainer = document.getElementById('carouselIndicators');
+
+        // Créer les indicateurs
+        slides.forEach((_, index) => {
+            const indicator = document.createElement('button');
+            indicator.className = 'carousel-indicator' + (index === 0 ? ' active' : '');
+            indicator.onclick = () => goToSlide(index);
+            indicatorsContainer.appendChild(indicator);
+        });
+
+        function showSlide(index) {
+            const slide = document.getElementById('carouselSlide');
+            slide.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Mettre à jour les indicateurs
+            document.querySelectorAll('.carousel-indicator').forEach((ind, i) => {
+                ind.classList.toggle('active', i === index);
+            });
+            
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slideCount;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // Défilement automatique
+        setInterval(nextSlide, 5000);
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+
+        // Gestion des erreurs d'images
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80';
+                    this.alt = 'Image de substitution';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

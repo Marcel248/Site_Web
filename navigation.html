@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Menu de Navigation</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .nav-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Bouton Hamburger */
+        .hamburger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .hamburger-line {
+            width: 100%;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .hamburger-btn.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger-btn.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Menu de navigation */
+        .nav-grid {
+            display: grid;
+            gap: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        /* Scrollbar personnalisée pour le menu */
+        .nav-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .nav-grid::-webkit-scrollbar-track {
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 3px;
+        }
+
+        .nav-grid::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .nav-grid::-webkit-scrollbar-thumb:hover {
+            background: #2980b9;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .nav-item:hover {
+            transform: translateX(8px);
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .nav-icon {
+            margin-right: 12px;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .nav-text {
+            flex: 1;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-badge {
+            background: var(--gradient);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Indicateur de page active */
+        .nav-item.active {
+            background: var(--gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .nav-item.active .nav-badge {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .nav-container {
+                padding: 15px;
+            }
+
+            .hamburger-btn {
+                display: flex;
+            }
+
+            .nav-grid {
+                display: none;
+                max-height: 300px;
+            }
+
+            .nav-grid.mobile-open {
+                display: grid;
+                animation: slideDown 0.3s ease-out;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .nav-item {
+                padding: 15px;
+                font-size: 1rem;
+            }
+
+            .nav-icon {
+                font-size: 1.2rem;
+                width: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .nav-container {
+                padding: 12px;
+            }
+
+            .nav-title {
+                font-size: 1.1rem;
+            }
+
+            .nav-item {
+                padding: 12px;
+            }
+
+            .nav-text {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Animation de pulse pour les badges */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .nav-badge.hot {
+            animation: pulse 2s infinite;
+        }
+
+        /* Effet de fondu pour les nouveaux éléments */
+        .nav-item.new {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item.new::before {
+            content: "Nouveau";
+            position: absolute;
+            top: -5px;
+            right: -25px;
+            background: var(--accent);
+            color: white;
+            padding: 2px 25px;
+            font-size: 0.7rem;
+            transform: rotate(45deg);
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-container">
+        <div class="nav-header">
+            <h2 class="nav-title">📱 Navigation</h2>
+            <button class="hamburger-btn" id="hamburgerBtn">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+        
+        <nav class="nav-grid" id="navGrid">
+            <a href="accueil.html" target="Contenu" class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Accueil Principal</span>
+            </a>
+            
+            <a href="Page 2.html" target="Contenu" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Présentation Personnelle</span>
+            </a>
+            
+            <a href="Page 3.html" target="Contenu" class="nav-item">
+                <span class="nav-icon">📚</span>
+                <span class="nav-text">Mon Profil Complet</span>
+            </a>
+            
+            <a href="Page 4.html" target="Contenu" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Listes HTML</span>
+            </a>
+            
+            <a href="Formulaire.html" target="Contenu" class="nav-item new">
+                <span class="nav-icon">📝</span>
+                <span class="nav-text">Formulaire Contact</span>
+                <span class="nav-badge">New</span>
+            </a>
+            
+            <a href="Tableau.html" target="Contenu" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Tableaux Avancés</span>
+            </a>
+            
+            <a href="Cv.html" target="Contenu" class="nav-item">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Mon CV Professionnel</span>
+                <span class="nav-badge hot">Hot</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        // Gestion du menu hamburger
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navGrid = document.getElementById('navGrid');
+
+        hamburgerBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navGrid.classList.toggle('mobile-open');
+        });
+
+        // Fermer le menu en cliquant à l'extérieur (sur mobile)
+        document.addEventListener('click', function(event) {
+            if (window.innerWidth <= 768) {
+                const isClickInsideNav = event.target.closest('.nav-container');
+                const isHamburgerBtn = event.target.closest('#hamburgerBtn');
+                
+                if (!isClickInsideNav && !isHamburgerBtn && navGrid.classList.contains('mobile-open')) {
+                    hamburgerBtn.classList.remove('active');
+                    navGrid.classList.remove('mobile-open');
+                }
+            }
+        });
+
+        // Gestion de la page active
+        const currentPage = window.parent.Contenu ? window.parent.Contenu.location.pathname : '';
+        const navItems = document.querySelectorAll('.nav-item');
+
+        navItems.forEach(item => {
+            // Retirer la classe active de tous les éléments
+            item.classList.remove('active');
+            
+            // Vérifier si cet élément correspond à la page actuelle
+            const itemHref = item.getAttribute('href');
+            if (currentPage.includes(itemHref)) {
+                item.classList.add('active');
+            }
+        });
+
+        // Animation des badges
+        const badges = document.querySelectorAll('.nav-badge');
+        badges.forEach(badge => {
+            if (badge.textContent === 'Hot') {
+                badge.classList.add('hot');
+            }
+        });
+
+        // Effet de hover amélioré
+        navItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(8px) scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0) scale(1)';
+            });
+        });
+
+        // Fermer le menu après sélection sur mobile
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    hamburgerBtn.classList.remove('active');
+                    navGrid.classList.remove('mobile-open');
+                }
+            });
+        });
+
+        // Adaptation automatique à la taille de l'écran
+        function handleResize() {
+            if (window.innerWidth > 768) {
+                // Sur desktop, toujours afficher le menu
+                navGrid.style.display = 'grid';
+                hamburgerBtn.classList.remove('active');
+            } else {
+                // Sur mobile, cacher le menu si pas activé
+                if (!hamburgerBtn.classList.contains('active')) {
+                    navGrid.style.display = 'none';
+                }
+            }
+        }
+
+        // Écouter les changements de taille
+        window.addEventListener('resize', handleResize);
+        
+        // Initialiser
+        handleResize();
+    </script>
+</body>
+</html>

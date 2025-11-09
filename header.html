@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>En-tête du Site</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero-header {
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.9), rgba(42, 82, 152, 0.9)), 
+                        url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 10px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+            flex-shrink: 0;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .title-container {
+            flex: 1;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .main-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        .student-info {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 10px;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-header {
+                height: 120px;
+                padding: 15px;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .main-title {
+                font-size: 1.4rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .student-info {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-header {
+                height: 100px;
+            }
+            
+            .logo {
+                width: 50px;
+                height: 50px;
+                padding: 5px;
+            }
+            
+            .main-title {
+                font-size: 1.2rem;
+            }
+            
+            .subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .logo-container {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-header">
+        <div class="floating-elements">
+            <div class="floating-element" style="width: 40px; height: 40px; top: 20%; left: 10%;"></div>
+            <div class="floating-element" style="width: 30px; height: 30px; top: 60%; left: 80%; animation-delay: -2s;"></div>
+            <div class="floating-element" style="width: 50px; height: 50px; top: 30%; left: 85%; animation-delay: -4s;"></div>
+        </div>
+        
+        <div class="header-content">
+            <div class="logo-container">
+                <a href="https://enseignementsuperieur.gouv.bj/" class="logo">
+                    <img src="MTFP.png" alt="Ministère" title="Ministère de l'Enseignement Supérieur" onerror="this.style.display='none'">
+                </a>
+                
+                <div class="title-container">
+                    <h1 class="main-title">Bienvenue dans mon univers numérique</h1>
+                    <p class="subtitle">Portfolio étudiant en Réseaux et Génie Logiciel</p>
+                </div>
+                
+                <a href="https://pigier-benin.com/" class="logo">
+                    <img src="pigier-benin.png" alt="Pigier" title="Pigier Bénin" onerror="this.style.display='none'">
+                </a>
+            </div>
+            
+            <div class="student-info">
+                <h2 style="font-size: 1.1rem; margin: 0;">AKAKPOVI EBAH Marcel Richi</h2>
+                <p style="margin: 5px 0 0 0; font-size: 0.9rem;">Étudiant passionné par l'innovation technologique</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

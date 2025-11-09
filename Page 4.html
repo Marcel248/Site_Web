@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Différents types de listes HTML</title>
+    <link rel="stylesheet" type="text/css" href="Code.css">
+    <style>
+        /* Styles temporaires pour améliorer l'apparence */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        
+        h1, h2 {
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .list-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .list-example {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f5f5f5;
+        }
+        
+        .comment {
+            font-style: italic;
+            color: #666;
+            margin: 10px 0;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Les différents types de listes en HTML</h1>
+    </header>
+    
+    <main>
+        <section>
+            <h2>Listes avec et sans retrait</h2>
+            <p class="comment">Différents types de listes</p>
+            
+            <div class="list-container">
+                <div class="list-example">
+                    <h3>Liste avec retrait (par défaut)</h3>
+                    <ul class="retrait">
+                        <li>Fraise</li>
+                        <li>Framboise</li>
+                        <li>Cerise</li>
+                    </ul>
+                </div>
+                
+                <div class="list-example">
+                    <h3>Liste ordonnée</h3>
+                    <ol class="i">
+                        <li>Je me lève</li>
+                        <li>Je mange et je bois</li>
+                        <li>Je retourne me coucher</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="list-example">
+                <h3>Liste de définitions</h3>
+                <dl>
+                    <dt>Chat</dt>
+                    <dd>Animal à quatre pattes qui fait "Miaou"</dd>
+                    <dt>Chien</dt>
+                    <dd>Animal à quatre pattes qui fait "Ouaff Ouaf"</dd>
+                    <dt>Prof de Maths</dt>
+                    <dd>Personne qui enseigne des choses que personne ne comprend</dd>
+                </dl>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Décorez vos listes</h2>
+            
+            <div class="list-container">
+                <div class="list-example">
+                    <h3>Liste avec retrait (par défaut)</h3>
+                    <ul class="retrait"> 
+                        <li>Liste<br />à puces</li> 
+                        <li>Ligne 1<br />Ligne 2</li> 
+                        <li>Vous pouvez voir<br />que le texte est décalé sur la droite</li> 
+                    </ul>
+                </div>
+                
+                <div class="list-example">
+                    <h3>Liste sans retrait</h3>
+                    <ul class="pas_de_retrait"> 
+                        <li>Liste<br />à puces</li> 
+                        <li>Ligne 1<br />Ligne 2</li> 
+                        <li>Vous pouvez voir<br />que le texte n'est pas décalé sur la droite</li> 
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Représentation de la puce</h2>
+            <p class="comment">Quelques listes non ordonnées</p>
+            
+            <div class="list-container">
+                <div class="list-example">
+                    <h3>Puce par défaut (disc)</h3>
+                    <ul> 
+                        <li>Liste</li> 
+                        <li>à</li> 
+                        <li>puces</li> 
+                    </ul>
+                </div>
+                
+                <div class="list-example">
+                    <h3>Avec circle</h3>
+                    <ul class="cercle"> 
+                        <li>Liste</li> 
+                        <li>à</li> 
+                        <li>puces</li> 
+                    </ul>
+                </div>
+                
+                <div class="list-example">
+                    <h3>Avec square</h3>
+                    <ul class="carre"> 
+                        <li>Liste</li> 
+                        <li>à</li> 
+                        <li>puces</li> 
+                    </ul>
+                </div>
+                
+                <div class="list-example">
+                    <h3>Avec none (sans puces)</h3>
+                    <ul class="rien"> 
+                        <li>Liste</li> 
+                        <li>à</li> 
+                        <li>puces</li> 
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Listes ordonnées</h2>
+            
+            <div class="list-container">
+                <div class="list-example">
+                    <h3>Par défaut (decimal)</h3>
+                    <ol> 
+                        <li>Un</li> 
+                        <li>Deux</li> 
+                        <li>Trois</li> 
+                        <li>Quatre</li> 
+                    </ol>
+                </div>
+                
+                <div class="list-example">
+                    <h3>Avec decimal-leading-zero</h3>
+                    <div class="warning">Ne fonctionne pas sous IE</div>
+                    <ol class="commence_a_zero"> 
+                        <li>Un</li> 
+                        <li>Deux</li> 
+                        <li>Trois</li> 
+                        <li>Quatre</li> 
+                    </ol>
+                </div>
+                
+                <div class="list-example">
+                    <h3>Avec lower-alpha</h3>
+                    <ol class="lettres_minuscules"> 
+                        <li>Un</li> 
+                        <li>Deux</li> 
+                        <li>Trois</li> 
+                        <li>Quatre</li> 
+                    </ol>
+                </div>
+                
+                <div class="list-example">
+                    <h3>Avec upper-roman</h3>
+                    <ol class="chiffres_romains"> 
+                        <li>Un</li> 
+                        <li>Deux</li> 
+                        <li>Trois</li> 
+                        <li>Quatre</li> 
+                    </ol>
+                </div>
+                
+                <div class="list-example">
+                    <h3>Avec lower-greek</h3>
+                    <div class="warning">Ne fonctionne pas sous IE</div>
+                    <ol class="lettres_grecques"> 
+                        <li>Un</li> 
+                        <li>Deux</li> 
+                        <li>Trois</li> 
+                        <li>Quatre</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Page d'exemple sur les différents types de listes HTML</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mon Site - Version avec Frames</title>
+    <style>
+        /* Styles pour la page de fallback */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        .warning {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 1px solid #ffd43b;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,123,255,0.3);
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #0056b3, #004085);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,123,255,0.4);
+        }
+    </style>
+</head>
+<frameset rows="140,*" border="0" frameborder="0" framespacing="0" style="border: none;">
+    <!-- En-tête -->
+    <frame src="header.html" name="header" scrolling="no" noresize style="border-bottom: 2px solid #007bff;">
+
+    <frameset cols="220,*" border="0" frameborder="0" framespacing="2" style="border: none;">
+        <!-- Menu -->
+        <frame src="navigation.html" name="Menu" scrolling="auto" style="border-right: 1px solid #dee2e6;">
+        
+        <!-- Contenu principal -->
+        <frame src="accueil.html" name="Contenu" scrolling="auto" style="border-left: 1px solid #dee2e6;">
+    </frameset>
+
+    <noframes>
+        <body>
+            <div class="warning">
+                <h2 style="color: #856404; margin-top: 0;">⚠️ Attention : Votre navigateur ne supporte pas les frames</h2>
+                <p>Les frames sont une technologie obsolète qui n'est plus supportée par certains navigateurs modernes.</p>
+                <p>Nous vous recommandons de mettre à jour votre navigateur ou d'utiliser notre version sans frames.</p>
+            </div>
+            <p><a href="sans-frames.html" class="btn">🚀 Accéder à la version moderne sans frames</a></p>
+            
+            <h3 style="color: #495057;">Navigation alternative :</h3>
+            <ul style="list-style-type: none; padding: 0;">
+                <li style="margin: 8px 0;">📄 <a href="header.html" style="color: #007bff; text-decoration: none;">Voir l'en-tête</a></li>
+                <li style="margin: 8px 0;">📋 <a href="navigation.html" style="color: #007bff; text-decoration: none;">Voir le menu</a></li>
+                <li style="margin: 8px 0;">📝 <a href="accueil.html" style="color: #007bff; text-decoration: none;">Voir le contenu principal</a></li>
+            </ul>
+        </body>
+    </noframes>
+</frameset>
+</html>

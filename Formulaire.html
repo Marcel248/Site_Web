@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulaire de contact amélioré</title>
+    <style>
+        /* Styles généraux */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Styles du formulaire */
+        form {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        fieldset {
+            border: 1px solid #e1e5e9;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background-color: #f9fafb;
+        }
+        
+        legend {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            padding: 0 10px;
+            background-color: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Styles des labels et champs */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+        }
+        
+        /* Styles des boutons radio */
+        .radio-group {
+            margin-bottom: 20px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .radio-option input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        
+        .radio-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+        
+        /* Styles des boutons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        input[type="submit"] {
+            background-color: #4a90e2;
+            color: white;
+        }
+        
+        input[type="submit"]:hover {
+            background-color: #3a7bc8;
+            transform: translateY(-2px);
+        }
+        
+        input[type="reset"] {
+            background-color: #e0e6ed;
+            color: #4a5568;
+        }
+        
+        input[type="reset"]:hover {
+            background-color: #d1d9e6;
+            transform: translateY(-2px);
+        }
+        
+        /* Améliorations responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            form {
+                padding: 20px;
+            }
+            
+            fieldset {
+                padding: 15px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+        
+        /* Indicateur de champ obligatoire */
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <h1>Formulaire de contact</h1>
+    <p>Merci de prendre le temps de remplir ce formulaire. Nous traiterons votre demande dans les plus brefs délais.</p>
+    
+    <form method="post" action="cible_formulaire.php">
+        <fieldset>
+            <legend>Vos coordonnées</legend>
+            
+            <label for="nom" class="required">Quel est votre nom ?</label>
+            <input type="text" name="nom" id="nom" tabindex="10" required>
+            
+            <label for="prenom" class="required">Quel est votre prénom ?</label>
+            <input type="text" name="prenom" id="prenom" tabindex="20" required>
+            
+            <label for="email" class="required">Quel est votre e-mail ?</label>
+            <input type="email" name="email" id="email" tabindex="30" required>
+        </fieldset>
+        
+        <fieldset>
+            <legend>Votre souhait</legend>
+            
+            <p>Faites un souhait que vous voudriez voir exaucé :</p>
+            
+            <div class="radio-group">
+                <div class="radio-option">
+                    <input type="radio" name="souhait" value="riche" id="riche" tabindex="40">
+                    <label for="riche">Être riche</label>
+                </div>
+                
+                <div class="radio-option">
+                    <input type="radio" name="souhait" value="celebre" id="celebre" tabindex="50">
+                    <label for="celebre">Être célèbre</label>
+                </div>
+                
+                <div class="radio-option">
+                    <input type="radio" name="souhait" value="intelligent" id="intelligent" tabindex="60">
+                    <label for="intelligent">Être <strong>encore</strong> plus intelligent</label>
+                </div>
+                
+                <div class="radio-option">
+                    <input type="radio" name="souhait" value="autre" id="autre" tabindex="70">
+                    <label for="autre">Autre...</label>
+                </div>
+            </div>
+            
+            <label for="precisions">Précisez votre souhait (si vous avez choisi "Autre") :</label>
+            <textarea name="precisions" id="precisions" cols="40" rows="4" tabindex="80" placeholder="Décrivez votre souhait ici..."></textarea>
+        </fieldset>
+        
+        <div class="button-group">
+            <input type="submit" value="Envoyer le formulaire">
+            <input type="reset" value="Réinitialiser">
+        </div>
+    </form>
+</body>
+</html>
